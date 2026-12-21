@@ -1,0 +1,306 @@
+{
+  "app_spec": {
+    "title": "IOAA Spherical Geometry and Sky Projections Studio",
+    "target_level": "IOAA_Olympiad",
+    "excluded_topics": [
+      "constellation_mythology_and_basic_identification",
+      "qualitative_textbook_definitions_without_invariants",
+      "telescope_hardware_tours"
+    ],
+    "unified_canvas": {
+      "coordinate_engine": "shared_unit_sphere_plus_radial_parallax_shell",
+      "coupled_views": [
+        "3d_celestial_sphere_with_frames",
+        "2d_projection_plane_stereographic_or_gnomonic",
+        "invariant_readout_strip_and_distortion_field"
+      ],
+      "global_state_schema": {
+        "observer_lat_deg": "[-90, 90]",
+        "observer_lon_deg": "[-180, 180]",
+        "lst_deg": "[0, 360)",
+        "obliquity_deg": "23.439 (editable)",
+        "azimuth_convention": "north_clockwise_east | south_westward",
+        "projection_mode": "orthographic | stereographic | gnomonic",
+        "parallax_ratio_R_over_rho": "[0, 0.25]"
+      }
+    },
+    "sections": [
+      {
+        "id": "spherical_foundations",
+        "title": "Spherical Foundations and Triangle Calculus",
+        "canvas_overlay_mode": "geodesic_triad_and_polar_dual",
+        "concepts": [
+          {
+            "id": "spherical_laws_cosine_sine",
+            "name": "Spherical Laws of Cosines, Sines, and Four-Parts Formula",
+            "statement": "For a spherical triangle with sides (a, b, c) and opposite dihedral angles (A, B, C) in radians: cos(a) = cos(b)cos(c) + sin(b)sin(c)cos(A), cos(A) = -cos(B)cos(C) + sin(B)sin(C)cos(a), sin(A)/sin(a) = sin(B)/sin(b) = sin(C)/sin(c), and cos(a)cos(C) = sin(a)cot(b) - sin(C)cot(B).",
+            "key_invariants": [
+              "Strict triangle inequalities: a + b + c < 2*pi and each side < sum of other two",
+              "Angle-side monotonicity on the unit sphere (unlike planar SSS uniqueness, SSA can yield ambiguous or unique solutions via spherical excess checks)",
+              "Invariance under cyclic permutation of (a,b,c) and (A,B,C)"
+            ],
+            "degenerate_and_boundary_limits": [
+              "Right spherical triangle (C = pi/2): reduces to Napier's rules",
+              "Quadrantal triangle (c = pi/2): reduces to dual Napier relations",
+              "Small-side limit (a, b, c -> 0 with curvature K = 1/R^2): recovers Euclidean law of cosines to O(r^2)",
+              "Lune / degenerate colinear vertices (sin(a) = 0 or antipodal pair): law of sines becomes indeterminate 0/0"
+            ],
+            "draggable_controls": [
+              "Drag vertices V1, V2, V3 on the sphere",
+              "Toggle side-lock vs angle-lock solver mode",
+              "Scrub curvature scale R (visualizes Euclidean limit)"
+            ],
+            "ioaa_problem_use_cases": [
+              "Computing angular separation between two stars from RA/Dec",
+              "Solving oblique astronomical triangles for hour angle at given altitude",
+              "Checking SSA ambiguity in data-reduction tie-breakers"
+            ],
+            "common_pitfalls": [
+              "Applying planar law of cosines to arc lengths in degrees",
+              "Dropping the minus sign in the spherical angle law of cosines",
+              "Ignoring quadrant ambiguity when inverting arcsin in the law of sines"
+            ]
+          },
+          {
+            "id": "girard_excess_and_polar_duality",
+            "name": "Girard's Excess Theorem and Polar Triangles",
+            "statement": "Spherical excess E = A + B + C - pi satisfies Area = R^2 * E. The polar triangle T' of T has poles of T's sides as vertices, with side/angle duality a' = pi - A, b' = pi - B, c' = pi - C, A' = pi - a, B' = pi - b, C' = pi - c.",
+            "key_invariants": [
+              "0 < E < 4*pi for non-degenerate triangles on the sphere",
+              "Involutory duality: polar of polar triangle T'' = T",
+              "Sum of interior angles strictly exceeds pi and is strictly less than 3*pi"
+            ],
+            "degenerate_and_boundary_limits": [
+              "E -> 0: flat/infinitesimal triangle limit",
+              "Trirectangular triangle (A = B = C = pi/2): E = pi/2, Area = (pi/2)*R^2 (one-eighth of sphere)",
+              "Self-polar limits and hemisphere boundary when a side approaches pi"
+            ],
+            "draggable_controls": [
+              "Drag triangle vertices while viewing shaded spherical-excess lune intersections",
+              "Toggle overlay of polar triangle T' and hemisphere-pole normals",
+              "Inspect live E / (4*pi) area fraction meter"
+            ],
+            "ioaa_problem_use_cases": [
+              "Determining sky-patch solid angle bounded by three great circles",
+              "Converting angle-only spherical constraints into side-only constraints via polarity",
+              "Bounding maximum possible spherical excess in geometric inequalities"
+            ],
+            "common_pitfalls": [
+              "Forgetting to multiply E by R^2 (or steradian conversion) for solid angle",
+              "Picking the wrong hemisphere pole when constructing T' (must keep same-side pole convention)",
+              "Assuming E <= pi (spherical triangles can exceed pi up to 4*pi)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "coordinate_frames",
+        "title": "Coordinate Frames and Transformation Mechanics",
+        "canvas_overlay_mode": "multi_frame_gimbal_and_visibility_caps",
+        "concepts": [
+          {
+            "id": "astronomical_triangle_and_visibility",
+            "name": "Astronomical Triangle, Rising/Setting, and Circumpolar Caps",
+            "statement": "For an observer at latitude phi, a body at declination delta and hour angle H satisfies sin(h) = sin(phi)sin(delta) + cos(phi)cos(delta)cos(H). At horizon crossing (h = 0), cos(H_0) = -tan(phi)tan(delta) and cos(Az_0) = sin(delta)/cos(phi) (sign depends on azimuth convention).",
+            "key_invariants": [
+              "Meridian transit altitude h_max = 90 deg - |phi - delta| (upper culmination)",
+              "Lower culmination altitude h_min = |phi + delta| - 90 deg (signed relative to horizon)",
+              "Symmetry of rising and setting hour angles around local meridian (ignoring refraction)"
+            ],
+            "degenerate_and_boundary_limits": [
+              "Observer at poles (|phi| = 90 deg): horizon equals celestial equator; no rising/setting, diurnal parallels stay at constant altitude",
+              "Observer at equator (phi = 0): all declinations have equal 12h above-horizon arc; no circumpolar cap",
+              "Circumpolar condition: delta >= 90 deg - phi (for phi > 0); never-rising condition: delta <= -(90 deg - phi)"
+            ],
+            "draggable_controls": [
+              "Drag observer latitude phi along meridian arc",
+              "Drag body along diurnal parallel (varies H and h simultaneously)",
+              "Highlight circumpolar and never-rising spherical caps"
+            ],
+            "ioaa_problem_use_cases": [
+              "Computing azimuth at rising/setting or prime-vertical crossing",
+              "Finding day-length bounds or polar-night/midnight-sun latitude thresholds",
+              "Solving time between successive horizon crossings of a given altitude limit"
+            ],
+            "common_pitfalls": [
+              "Mixing local hour angle H and sidereal hour angle / RA sign conventions",
+              "Using cos(H_0) = -tan(phi)tan(delta) inside circumpolar regimes where |tan(phi)tan(delta)| > 1",
+              "Confusing lower culmination below horizon with anti-transit"
+            ]
+          },
+          {
+            "id": "frame_rotations_equatorial_ecliptic_galactic",
+            "name": "Equatorial, Ecliptic, and Galactic Frame Couplings",
+            "statement": "Transforming between equatorial (alpha, delta), ecliptic (lambda, beta), and galactic (l, b) coordinates corresponds to rigid SO(3) rotations about the vernal equinox axis (by obliquity epsilon) and the galactic pole vector.",
+            "key_invariants": [
+              "Angular separation between any two bodies is invariant under all frame rotations",
+              "Intersection angle between ecliptic and celestial equator equals epsilon",
+              "Maximum declination of the Sun on the ecliptic equals +epsilon (solstice)"
+            ],
+            "degenerate_and_boundary_limits": [
+              "Equinoxes (lambda = 0, pi): delta = 0 and d(delta)/d(lambda) = +-sin(epsilon)",
+              "Solstices (lambda = pi/2, 3*pi/2): d(delta)/d(lambda) = 0, turning points of declination",
+              "Pole singularities (|delta| = 90 deg or |b| = 90 deg): longitude coordinate becomes undefined"
+            ],
+            "draggable_controls": [
+              "Rotate obliquity epsilon and inspect solstice/equinox tangency",
+              "Toggle great circles for equator, ecliptic, and galactic plane",
+              "Switch reference frame axes while keeping a pinned star fixed"
+            ],
+            "ioaa_problem_use_cases": [
+              "Finding rate of change of RA/Dec near solstices vs equinoxes",
+              "Determining ecliptic latitude limits for occultations by planets",
+              "Projecting survey masks across galactic-to-equatorial boundaries"
+            ],
+            "common_pitfalls": [
+              "Treating d(alpha)/dt as constant over the year instead of projecting ecliptic motion",
+              "Reversing rotation order when chaining equatorial -> ecliptic -> horizon",
+              "Assuming ecliptic longitude changes uniformly with right ascension"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sky_projections",
+        "title": "Conformal and Geodesic Sky Projections",
+        "canvas_overlay_mode": "split_3d_sphere_to_2d_projection_plane",
+        "concepts": [
+          {
+            "id": "stereographic_projection",
+            "name": "Stereographic Projection (Conformality and Circle Preservation)",
+            "statement": "Projecting from the nadir/opposite pole onto the tangent or equatorial plane maps the punctured sphere bijectively onto R^2 U {infinity}. It is conformal (preserves intersection angles) and maps every circle on the sphere to either a circle or a straight line in the plane.",
+            "key_invariants": [
+              "Angle preservation (zero shear in Tissot indicatrix)",
+              "Linear scale factor k depends only on radial/zenith distance from projection center (isotropic)",
+              "Circle-to-circle/line mapping (including small circles not centered on the pole)"
+            ],
+            "degenerate_and_boundary_limits": [
+              "Projection pole itself: maps to infinity (essential singularity)",
+              "Great circles passing through the projection pole: become straight lines through the origin",
+              "Antipodal horizon ring: sets reference unit radius; outer regions blow up as sec^2(zeta/2)"
+            ],
+            "draggable_controls": [
+              "Move projection center / nadir point on the sphere",
+              "Drag a spherical small circle (e.g., almucantar) to watch center-vs-geometric-center drift",
+              "Toggle Tissot indicatrices showing isotropic expansion"
+            ],
+            "ioaa_problem_use_cases": [
+              "Planisphere and astrolabe almucantar/azimuth grid construction",
+              "Measuring true dihedral angles from chart intersections without spherical cosines",
+              "Identifying whether a plotted track is a small circle or a great circle"
+            ],
+            "common_pitfalls": [
+              "Assuming the projected center of a small circle equals the projection of its spherical pole",
+              "Using stereographic charts for direct solid-angle or area integration without Jacobian weighting",
+              "Confusing zenith-centered vs nadir-centered radial scaling"
+            ]
+          },
+          {
+            "id": "gnomonic_projection",
+            "name": "Gnomonic Projection (Geodesic Linearity and FOV Limits)",
+            "statement": "Central projection from the sphere's center O onto a tangent plane maps every great circle to a straight line. Radial coordinate satisfies r = R * tan(theta), where theta is the angular distance from the tangent point.",
+            "key_invariants": [
+              "Collinearity of great-circle arcs (straight-line geodesics on the chart)",
+              "Cross-ratio / projective invariance along straight tracks",
+              "Exact angular separation recovery via vector dot products in the tangent plane"
+            ],
+            "degenerate_and_boundary_limits": [
+              "theta -> 90 deg (limb / hemisphere boundary): r -> infinity, projection undefined beyond open hemisphere",
+              "Wide-field plates (e.g., theta > 30-45 deg): severe radial stretching k_rad = sec^2(theta)",
+              "Tangent point: unit scale with zero distortion"
+            ],
+            "draggable_controls": [
+              "Pan tangent point across the celestial sphere",
+              "Drag two stars to compare chord length on chart vs true arc distance",
+              "Overlay FOV clipping ring showing hemisphere horizon singularity"
+            ],
+            "ioaa_problem_use_cases": [
+              "Wide-field astrometry plate scales and meteor/satellite track linearity checks",
+              "Finding intersection of two great-circle trajectories by solving linear equations",
+              "Estimating edge-of-field magnification errors in survey images"
+            ],
+            "common_pitfalls": [
+              "Treating equal chart distances near the edge as equal angular separations",
+              "Attempting to plot antipodal or >90 deg separation points on a single gnomonic plane",
+              "Forgetting that right angles on the sphere generally distort on the tangent plane"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "parallax_geometry",
+        "title": "Topocentric Parallax and Diurnal Geometry",
+        "canvas_overlay_mode": "dual_center_geocentric_topocentric_vectors",
+        "concepts": [
+          {
+            "id": "diurnal_parallax_and_depressing",
+            "name": "Diurnal Parallax, Apparent Zenith Shift, and Horizon Coupling",
+            "statement": "A body at geocentric distance rho shifts from true zenith distance z to apparent zenith distance z' according to sin(z' - z) = (R_obs / rho) * sin(z') (neglecting flattening), with horizontal parallax sin(pi_0) = R_obs / rho.",
+            "key_invariants": [
+              "Displacement lies strictly in the vertical plane (azimuth is invariant for spherical Earth)",
+              "Apparent zenith distance is always greater than or equal to true zenith distance (z' >= z)",
+              "Parallax vanishes at zenith (z = 0) and peaks at the horizon (z = 90 deg)"
+            ],
+            "degenerate_and_boundary_limits": [
+              "rho -> infinity (stars): parallax -> 0",
+              "Body at zenith (z = 0): zero shift",
+              "Observer at altitude h_elev above sea level: combines geometric dip cos(theta_dip) = R_E / (R_E + h_elev) with topocentric shift"
+            ],
+            "draggable_controls": [
+              "Scrub body distance rho from LEO/Moon scale to planetary scale",
+              "Drag true zenith angle z and compare geocentric vs topocentric rays",
+              "Toggle oblate-Earth geodetic vs geocentric latitude offset"
+            ],
+            "ioaa_problem_use_cases": [
+              "Simultaneous two-station timing or altitude comparisons to infer lunar/asteroid distance",
+              "Correcting observed transit/contact timings for observer latitude and elevation",
+              "Separating diurnal parallax from annual parallax in Olympiad data problems"
+            ],
+            "common_pitfalls": [
+              "Adding pi_0 * sin(z) instead of solving the exact triangle for large parallax (Moon)",
+              "Assuming azimuth stays unchanged when Earth's oblateness shifts the vertical plane",
+              "Confusing geocentric zenith with astronomical zenith"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "eclipse_geometry",
+        "title": "Eclipse Geometry and Contact Mechanics",
+        "canvas_overlay_mode": "shadow_cones_and_besselian_disk_plane",
+        "concepts": [
+          {
+            "id": "shadow_cones_and_tangency",
+            "name": "Umbra/Penumbra Cones, Saros/Node Limits, and Contact Geometry",
+            "statement": "For solar radius R_s, occulter radius R_o, and separation D, the umbra and penumbra cone semi-angles are alpha_u = (R_o - R_s)/D_so (signed) and alpha_p = (R_o + R_s)/D_so in the small-angle regime. Eclipses require ecliptic latitude |beta| below the contact threshold at a node.",
+            "key_invariants": [
+              "External tangency condition: angular separation equals r_1 + r_2",
+              "Internal tangency condition (annular/total onset): angular separation equals |r_1 - r_2|",
+              "Chord/magnitude scaling across the fundamental plane perpendicular to the shadow axis"
+            ],
+            "degenerate_and_boundary_limits": [
+              "Apparent radii equal (r_1 = r_2): annular phase degenerates to zero duration (hybrid/tangent limit)",
+              "Central eclipse (beta = 0): maximum path width and minimum duration ratio",
+              "Grazing/node-edge eclipse: single-point contact with no totality or annularity"
+            ],
+            "draggable_controls": [
+              "Scrub lunar/occulter orbital distance to flip between total and annular regimes",
+              "Drag body across ascending/descending node to inspect magnitude and contact chords",
+              "Switch between 3D cone cross-section and 2D fundamental-plane disk overlap"
+            ],
+            "ioaa_problem_use_cases": [
+              "Computing eclipse magnitude, duration bounds, or hybrid transition conditions",
+              "Determining maximum ecliptic latitude for solar/lunar eclipses from angular radii",
+              "Relating topocentric parallax shift to whether a solar eclipse is total or annular at a site"
+            ],
+            "common_pitfalls": [
+              "Using geocentric angular radii without topocentric augmentation for solar eclipses",
+              "Forgetting the sign of (R_o - R_s) when determining whether the umbra reaches the surface",
+              "Treating eclipse seasons as strictly periodic in calendar months instead of nodal regression"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

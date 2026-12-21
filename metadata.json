@@ -1,0 +1,6 @@
+{
+  "name": "Celestial Geometry Studio",
+  "description": "Interactive IOAA-level spherical geometry, coordinate frame transformations, conformal and geodesic sky projections, topocentric parallax, and eclipse contact mechanics studio with live 3D-to-2D math visualizations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
