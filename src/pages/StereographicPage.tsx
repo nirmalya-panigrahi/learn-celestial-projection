@@ -59,7 +59,7 @@ export function StereographicPage() {
   return (
     <div className="space-y-8">
       <header className="space-y-2 max-w-3xl">
-        <div className="text-xs text-slate-500">Sky Projections · Concept 1 of 2</div>
+        <div className="text-xs font-semibold text-blue-700">Geometry · Concept 5 of 8 · Projections</div>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 text-balance">
           Stereographic Projection: Conformality & Circle Preservation
         </h1>

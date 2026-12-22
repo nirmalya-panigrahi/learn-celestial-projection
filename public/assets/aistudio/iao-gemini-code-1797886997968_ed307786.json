@@ -1,0 +1,276 @@
+{
+  "app_title": "IOAA Binary Orbits and Eclipse Photometry Studio",
+  "target_level": "IOAA (Olympiad-grade observables and inversions)",
+  "coupled_canvas_spec": {
+    "shared_state_parameters": [
+      "P",
+      "a_total",
+      "q_mass_ratio",
+      "e",
+      "i_deg",
+      "omega_deg",
+      "Omega_deg",
+      "gamma_kms",
+      "R1_over_a",
+      "R2_over_a",
+      "J2_over_J1_surface_brightness",
+      "u1_linear_ld",
+      "u2_quadratic_ld",
+      "l3_third_light_fraction"
+    ],
+    "synchronized_panels": [
+      {
+        "id": "orbit_3d",
+        "title": "3D Relative and Barycentric Orbit",
+        "overlays": [
+          "line_of_sight_vector",
+          "projected_separation_chord",
+          "periastron_apastron_markers",
+          "eclipse_impact_parameter_segment"
+        ]
+      },
+      {
+        "id": "light_curve",
+        "title": "Eclipse Photometry (Flux vs. Phase / MJD)",
+        "overlays": [
+          "contact_points_t1_t2_t3_t4",
+          "flat_bottom_vs_v_shape_indicator",
+          "unld_comparison_curve",
+          "phase_05_reference_line"
+        ]
+      },
+      {
+        "id": "rv_curve",
+        "title": "Radial Velocity Curves (v_r1, v_r2)",
+        "overlays": [
+          "systemic_velocity_gamma",
+          "conjunction_vertical_guides",
+          "k1_k2_amplitude_brackets"
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "sec_sky_geometry",
+      "title": "Projected Sky Geometry and Eclipse Conditions",
+      "concepts": [
+        {
+          "id": "impact_parameter_eccentric",
+          "name": "Eccentric Impact Parameter and Conjunction Separation",
+          "statement": "The sky-projected separation at superior or inferior conjunction is r_conj = a(1 - e^2) / (1 +/- e sin(omega)), giving impact parameter b = (r_conj / a) cos(i) in units of semimajor axis (with sign conventions for transit vs. occultation).",
+          "key_invariants": [
+            "r(nu) * sin(i +/- omega_nu) sets the z-depth sign along the line of sight.",
+            "For a fixed (e, i), swapping omega -> omega + pi swaps which component has the smaller r_conj and can turn a grazing transit into a non-eclipsing pass."
+          ],
+          "boundary_limits": {
+            "face_on": "i = 0 deg: b = 0 only if r_conj = 0 (impossible for e < 1); no eclipses occur.",
+            "edge_on": "i = 90 deg: b = 0 at both conjunctions regardless of e and omega; central eclipses guaranteed if R1 + R2 > 0.",
+            "circular": "e = 0: r_pri = r_sec = a, so b_pri = b_sec = (a / R_sum) cos(i).",
+            "high_eccentricity": "e -> 1: one conjunction approaches pericenter (r -> a(1-e)/2) while the other approaches apocenter (r -> 2a), creating extreme b asymmetry."
+          },
+          "draggable_controls": [
+            "i_deg",
+            "e",
+            "omega_deg",
+            "R1_over_a",
+            "R2_over_a"
+          ],
+          "ioaa_use_cases": [
+            "Determining minimum inclination i_min for a binary to eclipse given e and omega.",
+            "Checking whether an observed primary transit implies a secondary occultation."
+          ],
+          "common_pitfalls": [
+            "Using b = (a / R_star) cos(i) from circular transit formulas on eccentric binaries.",
+            "Forgetting the sign of e sin(omega) when distinguishing transit (star 2 in front) from occultation (star 2 behind)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_phase_timing",
+      "title": "Phase Timing and Eccentricity Asymmetry",
+      "concepts": [
+        {
+          "id": "eclipse_phase_offset",
+          "name": "Secondary Eclipse Phase Offset (phi_sec - 0.5)",
+          "statement": "In an eccentric orbit, conjunctions do not occur at mean anomaly separation pi; the phase shift from 0.5 scales primarily with (4 / pi) e cos(omega) to first order in e, with exact values solved via Kepler's equation.",
+          "key_invariants": [
+            "phi_pri + phi_sec (mod 1) is fixed by orbital period P, independent of systemic velocity gamma.",
+            "If omega = 90 deg or 270 deg (line of apsides along line of sight), e cos(omega) = 0 so phi_sec - phi_pri = 0.5 despite e > 0."
+          ],
+          "boundary_limits": {
+            "circular": "e = 0: secondary eclipse sits strictly at phase 0.500.",
+            "apsidal_aligned": "omega = 90 deg or 270 deg: zero timing offset even at high e.",
+            "edge_on_transverse": "omega = 0 deg or 180 deg: maximum timing offset for a given e."
+          },
+          "draggable_controls": [
+            "e",
+            "omega_deg"
+          ],
+          "ioaa_use_cases": [
+            "Estimating e cos(omega) directly from eclipse timing residuals before fitting RVs.",
+            "Distinguishing a period-doubled eclipsing binary from a triple-system blend using alternating secondary depths and phases."
+          ],
+          "common_pitfalls": [
+            "Assuming e = 0 because the secondary eclipse is absent when the true cause is high inclination sensitivity at apastron.",
+            "Confusing orbital phase (time fraction) with true anomaly difference."
+          ]
+        },
+        {
+          "id": "duration_ratio_eccentric",
+          "name": "Eclipse Duration Ratio and Transverse Velocity Scaling",
+          "statement": "Eclipse duration scales inversely with sky-transverse speed v_perp at conjunction; for nearly grazing or comparable chords, T_sec / T_pri ~ sqrt(1 - b_pri^2) / sqrt(1 - b_sec^2) * ((1 + e sin(omega)) / (1 - e sin(omega))) * sqrt((1 - e^2) ... ) under the standard Olympiad approximation.",
+          "key_invariants": [
+            "Angular momentum conservation couples radial distance r with tangential velocity v_t = h / r.",
+            "Chord geometry (b_pri vs. b_sec) can partially cancel or amplify the e sin(omega) speed ratio."
+          ],
+          "boundary_limits": {
+            "circular_equal_radii": "e = 0, b_pri = b_sec: T_sec / T_pri = 1.",
+            "grazing": "b -> 1: chord length collapses to zero, making ingress/egress dominate total duration.",
+            "high_eccentricity": "e -> 1: passage near pericenter can be an order of magnitude shorter than apocenter passage."
+          },
+          "draggable_controls": [
+            "e",
+            "omega_deg",
+            "i_deg"
+          ],
+          "ioaa_use_cases": [
+            "Solving for e sin(omega) by combining T_sec / T_pri with RV eccentricity constraints.",
+            "Inferring whether a companion is on a wide eccentric orbit from brief, deep eclipses."
+          ],
+          "common_pitfalls": [
+            "Dropping the impact-parameter chord factor when b is not near zero.",
+            "Using circular ingress-to-total duration ratios to estimate R_p / a."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_rv_coupling",
+      "title": "Coupled Radial Velocity and Mass-Function Inversion",
+      "concepts": [
+        {
+          "id": "rv_eclipse_alignment",
+          "name": "RV Conjunction Crossings vs. Photometric Mid-Eclipse",
+          "statement": "For SB2 binaries, v_r1(t) = v_r2(t) = gamma at conjunctions (true anomaly nu = pi/2 - omega and 3pi/2 - omega), which must align in time with primary and secondary mid-eclipses.",
+          "key_invariants": [
+            "K1 / K2 = m2 / m1 at all orbital phases, independent of i and e.",
+            "a1 sin(i) + a2 sin(i) = (P / 2pi) sqrt(1 - e^2) (K1 + K2)."
+          ],
+          "boundary_limits": {
+            "face_on": "i = 0 deg: K1 = K2 = 0; RVs collapse to constant gamma.",
+            "edge_on": "i = 90 deg: maximum Doppler amplitude; mass function f(m) equals exact companion mass only for m1 = 0.",
+            "circular": "e = 0: pure sinusoids with quarter-period lag between RV extrema and eclipses."
+          },
+          "draggable_controls": [
+            "q_mass_ratio",
+            "e",
+            "omega_deg",
+            "i_deg",
+            "gamma_kms"
+          ],
+          "ioaa_use_cases": [
+            "Breaking the sin(i) degeneracy in SB1/SB2 systems by combining K1, K2 with eclipse geometry.",
+            "Checking for apsidal precession or third-body light-time effects when RV crossings drift from mid-eclipse."
+          ],
+          "common_pitfalls": [
+            "Assuming RV extrema (not crossings) coincide with eclipses.",
+            "Forgetting the sqrt(1 - e^2) factor in semimajor axis integrals."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_photometry_ld",
+      "title": "Photometric Depths, Ingress Shapes, and Limb Darkening",
+      "concepts": [
+        {
+          "id": "eclipse_depths_and_grazing",
+          "name": "Eclipse Depths, Annular vs. Total Regimes, and Grazing Transitions",
+          "statement": "In the uniform-disk limit, fractional depth equals the eclipsed fraction of the host's luminosity weighted by surface brightness ratio; for a dark companion transiting a bright star, depth is (R2 / R1)^2 in a full transit, whereas occultation depth depends on J2 / J1.",
+          "key_invariants": [
+            "Total flux conservation outside eclipse normalizes baseline F_out = L1 + L2 + L3.",
+            "At fixed (R1, R2), swapping which star is eclipsed changes both maximum depth and flat-bottom existence."
+          ],
+          "boundary_limits": {
+            "grazing": "|R1 - R2| < b(R1 + R2) < R1 + R2: V-shaped light curve with no flat bottom; strong R1-R2-i degeneracy.",
+            "total_annular": "b + min(R1, R2) <= max(R1, R2): flat bottom (or rounded bottom under limb darkening) with duration T_23 > 0.",
+            "circular_equal_surface_brightness": "J1 = J2: primary and secondary depths equalize when impact parameters match."
+          },
+          "draggable_controls": [
+            "R1_over_a",
+            "R2_over_a",
+            "J2_over_J1_surface_brightness",
+            "i_deg"
+          ],
+          "ioaa_use_cases": [
+            "Separating detached Algol-like systems from contact/overcontact binaries using light-curve morphology.",
+            "Estimating temperature ratios T_eff,2 / T_eff,1 from bolometric or narrowband depth ratios."
+          ],
+          "common_pitfalls": [
+            "Treating a V-shaped eclipse as proof of equal radii when it can be a grazing transit of a much smaller body.",
+            "Equating monochromatic flux depth directly to (T2 / T1)^4 without accounting for Planck band sensitivity."
+          ]
+        },
+        {
+          "id": "limb_darkening_morphology",
+          "name": "Limb Darkening Effects on Ingress, Egress, and Depth",
+          "statement": "Center-to-limb intensity darkening I(mu) / I(1) = 1 - u1(1 - mu) - u2(1 - mu)^2 softens sharp contact corners, rounds flat bottoms into curved troughs, and makes ingress/egress slopes depend on wavelength.",
+          "key_invariants": [
+            "Total integrated luminosity of a limb-darkened disk is pi R^2 I(1) (1 - u1/3 - u2/6) for quadratic law.",
+            "Limb darkening decreases with increasing wavelength (bluer bands have steeper u1)."
+          ],
+          "boundary_limits": {
+            "uniform_disk": "u1 = u2 = 0: piecewise linear ingress/egress and strictly flat bottom during totality/annularity.",
+            "extreme_limb_darkened": "u1 -> 1 (linear): central transit depth exceeds (R2/R1)^2, while grazing transit depth drops sharply."
+          },
+          "draggable_controls": [
+            "u1_linear_ld",
+            "u2_quadratic_ld",
+            "i_deg"
+          ],
+          "ioaa_use_cases": [
+            "Explaining chromatic depth differences in exoplanet or eclipsing binary problem sets.",
+            "Avoiding overestimating R2 / R1 from central transit depth alone."
+          ],
+          "common_pitfalls": [
+            "Using uniform-disk ingress-to-duration equations to solve for b on strongly limb-darkened stars.",
+            "Ignoring the normalization denominator when computing mean disk intensity."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec_degeneracies_traps",
+      "title": "Degeneracies, Parameter Coupling, and Observational Traps",
+      "concepts": [
+        {
+          "id": "third_light_and_blends",
+          "name": "Third-Light Dilution and False-Positive Geometry",
+          "statement": "An unresolved third component L3 scales observed eclipse depths by F_true / (F_true + L3), biasing derived radius ratios downward while leaving eclipse timing and RV amplitudes intact.",
+          "key_invariants": [
+            "Observed depth ratio delta_obs / delta_true = 1 / (1 + L3 / (L1 + L2)) is identical for primary and secondary eclipses in the same band.",
+            "RV line profiles can show stationary or drifting third-set lines even when photometry looks clean."
+          ],
+          "boundary_limits": {
+            "no_blend": "L3 = 0: depths match intrinsic binary contrast.",
+            "heavily_diluted": "L3 >> L1 + L2: eclipses flatten toward noise floor while timing stays exact."
+          },
+          "draggable_controls": [
+            "l3_third_light_fraction",
+            "J2_over_J1_surface_brightness"
+          ],
+          "ioaa_use_cases": [
+            "Diagnosing why a transit-derived planet radius conflicts with astrometric or RV constraints.",
+            "Cross-checking hierarchical triples in photometry-only Olympiad problems."
+          ],
+          "common_pitfalls": [
+            "Attributing shallower eclipses in one filter solely to a lower temperature ratio instead of checking for third light.",
+            "Forgetting that background contamination shifts baseline normalization without altering orbital period."
+          ]
+        }
+      ]
+    }
+  ]
+}

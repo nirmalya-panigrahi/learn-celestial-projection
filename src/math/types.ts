@@ -3,13 +3,17 @@ export type AzimuthOrigin = 'north_clockwise_east' | 'south_westward';
 export type ProjectionMode = 'orthographic' | 'stereographic' | 'gnomonic';
 
 export type SectionId =
+  | 'home'
   | 'foundations'
   | 'frames'
   | 'projections'
   | 'parallax'
-  | 'eclipses';
+  | 'eclipses'
+  | 'photometry'
+  | 'binaries';
 
 export type PageId =
+  | 'home'
   | 'triangle-laws'
   | 'girard-polar'
   | 'astronomical-triangle'
@@ -17,7 +21,15 @@ export type PageId =
   | 'stereographic'
   | 'gnomonic'
   | 'parallax'
-  | 'eclipses';
+  | 'eclipses'
+  | 'photometry-pogson'
+  | 'photometry-blackbody'
+  | 'photometry-extinction'
+  | 'binary-sky-geometry'
+  | 'binary-phase-timing'
+  | 'binary-rv-coupling'
+  | 'binary-photometry-ld'
+  | 'binary-degeneracies';
 
 export interface Vec3 {
   x: number;

@@ -16,7 +16,17 @@ export interface SampleProblem {
   steps: SolutionStep[];
 }
 
-export const SAMPLE_PROBLEMS: Record<PageId, SampleProblem> = {
+export type SpherePageId =
+  | 'triangle-laws'
+  | 'girard-polar'
+  | 'astronomical-triangle'
+  | 'frame-rotations'
+  | 'stereographic'
+  | 'gnomonic'
+  | 'parallax'
+  | 'eclipses';
+
+export const SAMPLE_PROBLEMS: Record<SpherePageId, SampleProblem> = {
   'triangle-laws': {
     id: 'triangle-laws',
     prompt:
