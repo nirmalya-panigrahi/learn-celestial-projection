@@ -5,12 +5,14 @@ import { CelestialSphere3D } from '../components/graphics/CelestialSphere3D';
 import { MathProse } from '../components/MathText';
 import { SampleProblemCard } from '../components/SampleProblemCard';
 import { SAMPLE_PROBLEMS } from '../data/sampleProblems';
+import type { AzimuthOrigin } from '../math/types';
 import {
   ConceptNotes,
   DetailListGrid,
   FormulaCard,
   LimitAlertList,
   ReadoutStrip,
+  SegmentedToggle,
   SliderControl,
 } from '../components/ui/ControlPrimitives';
 
@@ -118,6 +120,19 @@ export function AstronomicalTrianglePage() {
 
         <aside className="xl:col-span-4 rounded-xl border border-slate-200 bg-white p-5 space-y-5">
           <div className="space-y-2">
+            <div className="text-xs font-semibold text-slate-900">Azimuth convention</div>
+            <SegmentedToggle<AzimuthOrigin>
+              ariaLabel="Azimuth origin convention"
+              value={state.azimuthOrigin}
+              onChange={(azimuthOrigin) => updateState({ azimuthOrigin })}
+              options={[
+                { value: 'north_clockwise_east', label: 'Az: N → E' },
+                { value: 'south_westward', label: 'Az: S → W' },
+              ]}
+            />
+          </div>
+
+          <div className="space-y-2 border-t border-slate-100 pt-4">
             <div className="text-xs font-semibold text-slate-900">Boundary presets</div>
             <div className="grid grid-cols-2 gap-1.5">
               <button

@@ -2,26 +2,26 @@ import { ArrowRight } from 'lucide-react';
 import type { PageId } from '../math/types';
 import { MathProse } from '../components/MathText';
 
-const GEOMETRY_CHAPTERS: Array<{ id: PageId; label: string; group: string }> = [
-  { id: 'triangle-laws', label: 'Triangle Laws', group: 'Foundations' },
-  { id: 'girard-polar', label: 'Girard & Polar Dual', group: 'Foundations' },
-  { id: 'astronomical-triangle', label: 'Astronomical Triangle', group: 'Frames' },
-  { id: 'frame-rotations', label: 'Ecliptic & Galactic', group: 'Frames' },
-  { id: 'stereographic', label: 'Stereographic', group: 'Projections' },
-  { id: 'gnomonic', label: 'Gnomonic', group: 'Projections' },
-  { id: 'parallax', label: 'Diurnal Parallax', group: 'Parallax' },
-  { id: 'eclipses', label: 'Shadow Cones', group: 'Eclipses' },
+const GEOMETRY_LINKS: Array<{ id: PageId; label: string }> = [
+  { id: 'triangle-laws', label: 'Triangle Laws' },
+  { id: 'girard-polar', label: 'Girard & Polar Dual' },
+  { id: 'astronomical-triangle', label: 'Astronomical Triangle' },
+  { id: 'frame-rotations', label: 'Ecliptic & Galactic' },
+  { id: 'stereographic', label: 'Stereographic' },
+  { id: 'gnomonic', label: 'Gnomonic' },
+  { id: 'parallax', label: 'Diurnal Parallax' },
+  { id: 'eclipses', label: 'Shadow Cones' },
 ];
 
-const PHOTOMETRY_CHAPTERS: Array<{ id: PageId; label: string; group: string }> = [
-  { id: 'photometry-pogson', label: 'Pogson & Distance', group: 'Basics' },
-  { id: 'photometry-blackbody', label: 'Blackbody & Bands', group: 'Spectra' },
-  { id: 'photometry-extinction', label: 'Extinction & Airmass', group: 'Atmosphere' },
-  { id: 'binary-sky-geometry', label: 'Sky Geometry', group: 'Binaries' },
-  { id: 'binary-phase-timing', label: 'Phase Timing', group: 'Binaries' },
-  { id: 'binary-rv-coupling', label: 'RV & Mass Function', group: 'Binaries' },
-  { id: 'binary-photometry-ld', label: 'Limb Darkening', group: 'Binaries' },
-  { id: 'binary-degeneracies', label: 'Third Light', group: 'Binaries' },
+const PHOTOMETRY_LINKS: Array<{ id: PageId; label: string }> = [
+  { id: 'photometry-pogson', label: 'Pogson & Distance' },
+  { id: 'photometry-blackbody', label: 'Blackbody & Bands' },
+  { id: 'photometry-extinction', label: 'Extinction & Airmass' },
+  { id: 'binary-sky-geometry', label: 'Sky Geometry' },
+  { id: 'binary-phase-timing', label: 'Phase Timing' },
+  { id: 'binary-rv-coupling', label: 'RV & Mass Function' },
+  { id: 'binary-photometry-ld', label: 'Limb Darkening' },
+  { id: 'binary-degeneracies', label: 'Third Light' },
 ];
 
 function GeometryHeroArtwork() {
@@ -30,7 +30,7 @@ function GeometryHeroArtwork() {
       viewBox="0 0 420 210"
       className="w-full h-auto block"
       role="img"
-      aria-label="Illustration of a celestial sphere with horizon, equator, ecliptic, and spherical triangle"
+      aria-label="Celestial sphere with horizon, equator, ecliptic, and spherical triangle"
     >
       <defs>
         <radialGradient id="heroSphereGrad" cx="38%" cy="32%" r="68%">
@@ -41,7 +41,6 @@ function GeometryHeroArtwork() {
       </defs>
 
       <circle cx="155" cy="105" r="82" fill="url(#heroSphereGrad)" stroke="#1D4ED8" strokeWidth="1.5" strokeOpacity="0.7" />
-
       <ellipse cx="155" cy="105" rx="82" ry="26" fill="none" stroke="#64748B" strokeWidth="1" strokeDasharray="4 4" />
       <ellipse
         cx="155"
@@ -78,9 +77,6 @@ function GeometryHeroArtwork() {
       <line x1="307" y1="104" x2="363" y2="104" stroke="#BFDBFE" strokeWidth="1" />
       <line x1="335" y1="82" x2="335" y2="126" stroke="#BFDBFE" strokeWidth="1" />
       <circle cx="322" cy="94" r="3.5" fill="#1D4ED8" />
-      <text x="335" y="176" textAnchor="middle" className="fill-blue-800/70 text-[9.5px] font-mono">
-        2D projection plane
-      </text>
     </svg>
   );
 }
@@ -91,9 +87,8 @@ function PhotometryHeroArtwork() {
       viewBox="0 0 420 210"
       className="w-full h-auto block"
       role="img"
-      aria-label="Illustration of Planck blackbody spectrum curves across filter bands paired with an eclipsing binary light curve"
+      aria-label="Planck blackbody spectra across filter bands paired with an eclipsing binary light curve"
     >
-      {/* Top panel: Planck curves across shaded yellow/amber bands */}
       <g>
         <rect x="28" y="16" width="364" height="84" rx="6" fill="#FFFBEB" stroke="#FDE68A" strokeWidth="1" />
         <rect x="78" y="17" width="26" height="82" fill="#F59E0B" fillOpacity="0.09" />
@@ -108,24 +103,10 @@ function PhotometryHeroArtwork() {
         <text x="217" y="30" textAnchor="middle" className="fill-amber-900 text-[8.5px] font-mono">R</text>
         <text x="330" y="30" textAnchor="middle" className="fill-amber-950 text-[8.5px] font-mono">K</text>
 
-        {/* Primary star Planck curve */}
-        <path
-          d="M36,92 C66,80 92,26 124,26 C160,26 218,74 382,91"
-          fill="none"
-          stroke="#D97706"
-          strokeWidth="2.4"
-        />
-        {/* Companion star Planck curve */}
-        <path
-          d="M36,95 C100,94 148,70 198,54 C244,40 310,64 382,82"
-          fill="none"
-          stroke="#92400E"
-          strokeWidth="2.1"
-          strokeOpacity="0.8"
-        />
+        <path d="M36,92 C66,80 92,26 124,26 C160,26 218,74 382,91" fill="none" stroke="#D97706" strokeWidth="2.4" />
+        <path d="M36,95 C100,94 148,70 198,54 C244,40 310,64 382,82" fill="none" stroke="#92400E" strokeWidth="2.1" strokeOpacity="0.8" />
       </g>
 
-      {/* Bottom panel: Eclipsing binary light curve */}
       <g>
         <rect x="28" y="114" width="364" height="80" rx="6" fill="#FFFFFF" stroke="#FDE68A" strokeWidth="1" />
         <line x1="40" y1="132" x2="380" y2="132" stroke="#FEF3C7" strokeWidth="1.5" />
@@ -144,12 +125,8 @@ function PhotometryHeroArtwork() {
           strokeDasharray="3 3"
           opacity="0.65"
         />
-        <text x="134" y="190" textAnchor="middle" className="fill-amber-900 text-[9px] font-mono">
-          Primary (δ₁)
-        </text>
-        <text x="290" y="170" textAnchor="middle" className="fill-amber-800/80 text-[9px] font-mono">
-          Secondary (δ₂)
-        </text>
+        <text x="134" y="190" textAnchor="middle" className="fill-amber-900 text-[9px] font-mono">δ₁</text>
+        <text x="290" y="170" textAnchor="middle" className="fill-amber-800/80 text-[9px] font-mono">δ₂</text>
       </g>
     </svg>
   );
@@ -157,24 +134,19 @@ function PhotometryHeroArtwork() {
 
 export function HomePage({ onNavigate }: { onNavigate: (pageId: PageId) => void }) {
   return (
-    <div className="space-y-10">
-      {/* Editorial Hero Header */}
+    <div className="space-y-8">
       <section className="max-w-3xl space-y-3 pt-2">
-        <div className="text-xs font-medium tracking-wide text-slate-500">
-          IOAA Astronomy & Astrophysics · Interactive Monograph
-        </div>
         <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 text-balance leading-[1.15]">
-          Two sections: <span className="text-blue-700">Geometry</span> and{' '}
-          <span className="text-amber-700">Photometry</span>
+          Where stars <span className="text-blue-700">appear</span>, and how their{' '}
+          <span className="text-amber-700">light</span> speaks
         </h1>
         <p className="prose-math text-[15.5px] leading-relaxed text-slate-600">
-          <MathProse text="Sixteen focused, single-concept pages split cleanly between **blue** celestial geometry and **yellow** stellar photometry & eclipsing binaries. Every module pairs live diagrams, analytical limit branches, and a worked Olympiad problem." />
+          <MathProse text="Observational astronomy rests on two questions: locating objects on a curved, rotating sky (**geometry**), and turning faint photon fluxes and eclipse curves into temperatures, distances, and masses (**photometry**)." />
         </p>
       </section>
 
-      {/* Dual-track balanced hero cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        {/* Section 1: Geometry (Blue scheme) */}
+        {/* Geometry (Blue) */}
         <article className="rounded-2xl border border-blue-200 bg-white overflow-hidden flex flex-col">
           <div className="px-6 pt-5 pb-3 border-b border-blue-100 bg-blue-50/45">
             <GeometryHeroArtwork />
@@ -182,55 +154,41 @@ export function HomePage({ onNavigate }: { onNavigate: (pageId: PageId) => void 
 
           <div className="p-6 flex-1 flex flex-col space-y-5">
             <div className="space-y-2">
-              <div className="text-xs font-semibold text-blue-700 inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-blue-600" />
-                <span>Section 1 · 8 Concepts</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-blue-900">
                 Geometry
               </h2>
-              <p className="prose-math text-[14px] leading-relaxed text-slate-600">
-                <MathProse text="One shared spherical state couples a rotatable 3D celestial sphere with synced 2D stereographic and gnomonic planes, explicit azimuth conventions ($\mathrm{N}\to\mathrm{E}$ or $\mathrm{S}\to\mathrm{W}$), diurnal parallax, and eclipse shadow cones." />
+              <p className="prose-math text-[14.5px] leading-relaxed text-slate-600">
+                <MathProse text="Directions on the sky live on the unit sphere, where triangles carry positive angular excess ($A+B+C > \pi$) and meridians converge toward the poles. Rotating between horizon, equatorial, ecliptic, and galactic frames—then flattening the sky onto a detector plane, correcting for a finite observer radius, or tracing eclipse shadow cones—all reduce to exact spherical geometry." />
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-blue-100 pt-4 text-xs">
-              {GEOMETRY_CHAPTERS.map((ch) => (
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-blue-100 pt-4 text-sm">
+              {GEOMETRY_LINKS.map((link) => (
                 <button
-                  key={ch.id}
+                  key={link.id}
                   type="button"
-                  onClick={() => onNavigate(ch.id)}
-                  className="flex items-center justify-between py-1.5 text-left text-slate-700 hover:text-blue-700 transition-colors cursor-pointer group min-h-[34px]"
+                  onClick={() => onNavigate(link.id)}
+                  className="py-1.5 text-left font-medium text-slate-700 hover:text-blue-700 transition-colors cursor-pointer truncate min-h-[36px]"
                 >
-                  <span className="truncate font-medium">{ch.label}</span>
-                  <span className="text-[11px] text-slate-400 group-hover:text-blue-600 ml-2 shrink-0">
-                    {ch.group}
-                  </span>
+                  {link.label}
                 </button>
               ))}
             </div>
 
-            <div className="mt-auto pt-3 flex flex-wrap gap-3">
+            <div className="mt-auto pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('triangle-laws')}
                 className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-800 transition-colors cursor-pointer min-h-[42px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
-                <span>Explore Geometry</span>
+                <span>Start Geometry</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('eclipses')}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/50 px-4 py-2.5 text-sm font-medium text-blue-800 hover:bg-blue-100/70 transition-colors cursor-pointer min-h-[42px]"
-              >
-                Shadow Cones
               </button>
             </div>
           </div>
         </article>
 
-        {/* Section 2: Photometry (Yellow / Warm Amber scheme) */}
+        {/* Photometry (Yellow / Amber) */}
         <article className="rounded-2xl border border-amber-200 bg-white overflow-hidden flex flex-col">
           <div className="px-6 pt-5 pb-3 border-b border-amber-100 bg-amber-50/55">
             <PhotometryHeroArtwork />
@@ -238,76 +196,40 @@ export function HomePage({ onNavigate }: { onNavigate: (pageId: PageId) => void 
 
           <div className="p-6 flex-1 flex flex-col space-y-5">
             <div className="space-y-2">
-              <div className="text-xs font-semibold text-amber-700 inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-amber-400" />
-                <span>Section 2 · 8 Concepts</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-amber-900">
                 Photometry
               </h2>
-              <p className="prose-math text-[14px] leading-relaxed text-slate-600">
-                <MathProse text="Covers Pogson’s magnitude law, Planck filter-band contrasts, and Bouguer airmass extinction alongside synchronized eclipsing binary sky-plane orbits, limb-darkened light curves, and radial velocity mass functions." />
+              <p className="prose-math text-[14.5px] leading-relaxed text-slate-600">
+                <MathProse text="Measuring brightness converts incoming energy flux into logarithmic magnitudes ($\Delta m = -2.5\log_{10}(F_2/F_1)$). Comparing flux across narrow filters exposes Planck temperature ratios, rising airmass dims starlight along a linear extinction slope, and tracking an eclipsing binary’s light curve together with radial velocities recovers stellar radii, surface brightness, and dynamical mass." />
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-amber-100 pt-4 text-xs">
-              {PHOTOMETRY_CHAPTERS.map((ch) => (
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-amber-100 pt-4 text-sm">
+              {PHOTOMETRY_LINKS.map((link) => (
                 <button
-                  key={ch.id}
+                  key={link.id}
                   type="button"
-                  onClick={() => onNavigate(ch.id)}
-                  className="flex items-center justify-between py-1.5 text-left text-slate-700 hover:text-amber-800 transition-colors cursor-pointer group min-h-[34px]"
+                  onClick={() => onNavigate(link.id)}
+                  className="py-1.5 text-left font-medium text-slate-700 hover:text-amber-800 transition-colors cursor-pointer truncate min-h-[36px]"
                 >
-                  <span className="truncate font-medium">{ch.label}</span>
-                  <span className="text-[11px] text-slate-400 group-hover:text-amber-700 ml-2 shrink-0">
-                    {ch.group}
-                  </span>
+                  {link.label}
                 </button>
               ))}
             </div>
 
-            <div className="mt-auto pt-3 flex flex-wrap gap-3">
+            <div className="mt-auto pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('photometry-pogson')}
                 className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-500 transition-colors cursor-pointer min-h-[42px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
               >
-                <span>Explore Photometry</span>
+                <span>Start Photometry</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('binary-sky-geometry')}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/60 px-4 py-2.5 text-sm font-medium text-amber-900 hover:bg-amber-100/70 transition-colors cursor-pointer min-h-[42px]"
-              >
-                Binary Orbits
               </button>
             </div>
           </div>
         </article>
       </div>
-
-      {/* Compact methodological strip */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-slate-200 pt-6 text-sm">
-        <div className="space-y-1">
-          <div className="font-semibold text-slate-900">Explicit conventions</div>
-          <p className="text-xs leading-relaxed text-slate-600">
-            Azimuth origin, projection mode, filter passband, and orbital phase stay visible across every synced view.
-          </p>
-        </div>
-        <div className="space-y-1">
-          <div className="font-semibold text-slate-900">Analytical limit branches</div>
-          <p className="text-xs leading-relaxed text-slate-600">
-            <MathProse text="Highlights singularities instead of clamping: $\phi = \pm 90^\circ$, $z \ge 70^\circ$ airmass divergence, grazing eclipses, and Planck vs. $T^4$ traps." />
-          </p>
-        </div>
-        <div className="space-y-1">
-          <div className="font-semibold text-slate-900">Worked Olympiad problems</div>
-          <p className="text-xs leading-relaxed text-slate-600">
-            Every page includes a collapsible derivation with a one-click preset that loads the problem parameters straight into the visualizer.
-          </p>
-        </div>
-      </section>
     </div>
   );
 }

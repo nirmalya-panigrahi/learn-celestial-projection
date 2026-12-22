@@ -4,26 +4,27 @@ import { describe, expect, it } from 'vitest';
 import App from '../App';
 
 describe('Celestial Geometry Studio integration flows', () => {
-  it('renders only two primary nav sections (Geometry and Photometry) and the dual-track hero', () => {
+  it('renders only two primary nav sections (Geometry and Photometry), no footer, and concept-focused hero', () => {
     render(<App />);
 
     const primaryNav = screen.getByRole('navigation', { name: /Primary sections/i });
     const navButtons = within(primaryNav).getAllByRole('button');
     expect(navButtons.map((b) => b.textContent?.trim())).toEqual(['Geometry', 'Photometry']);
 
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /Two sections:\s*Geometry\s*and\s*Photometry/i }),
+      screen.getByRole('heading', { name: /Where stars\s*appear,\s*and how their\s*light\s*speaks/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Explore Geometry/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Explore Photometry/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Start Geometry/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Start Photometry/i })).toBeInTheDocument();
     expect(document.body.textContent).not.toContain('**');
   });
 
-  it('navigates cleanly across Geometry concepts (blue theme), toggles azimuth, and triggers limit branches', async () => {
+  it('navigates cleanly across Geometry concepts (blue theme), toggles azimuth inside Astronomical Triangle, and triggers limit branches', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /Explore Geometry/i }));
+    await user.click(screen.getByRole('button', { name: /Start Geometry/i }));
     expect(
       screen.getByRole('heading', { name: /Spherical Laws of Cosines, Sines, and Four-Parts Formula/i }),
     ).toBeInTheDocument();
@@ -66,7 +67,8 @@ describe('Celestial Geometry Studio integration flows', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /Explore Geometry/i }));
+    await user.click(screen.getByRole('button', { name: /Start Geometry/i }));
+    await user.click(screen.getByRole('tab', { name: /Astronomical Triangle/i }));
     await user.click(screen.getByRole('button', { name: 'Az: S → W' }));
     await user.click(screen.getByRole('button', { name: 'Reset State' }));
 
@@ -130,7 +132,7 @@ describe('Celestial Geometry Studio integration flows', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /Explore Geometry/i }));
+    await user.click(screen.getByRole('button', { name: /Start Geometry/i }));
     expect(screen.getByRole('heading', { name: /Sample IOAA Problem/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Show Solution' }));
     expect(screen.getByText(/Step-by-step derivation/i)).toBeInTheDocument();

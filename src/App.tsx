@@ -3,9 +3,8 @@ import { Menu, X } from 'lucide-react';
 import { SphereStateProvider, useSphereState } from './context/SphereStateContext';
 import { PhotometryStateProvider, usePhotometryState } from './context/PhotometryStateContext';
 import { BinaryStateProvider, useBinaryState } from './context/BinaryStateContext';
-import { findSectionForPage, isBinaryPageId, NAV_SECTIONS } from './config/navigation';
-import type { AzimuthOrigin, PageId, ProjectionMode, SectionId } from './math/types';
-import { SegmentedToggle } from './components/ui/ControlPrimitives';
+import { findSectionForPage, NAV_SECTIONS } from './config/navigation';
+import type { PageId, SectionId } from './math/types';
 import { HomePage } from './pages/HomePage';
 import { TriangleLawsPage } from './pages/TriangleLawsPage';
 import { GirardPolarPage } from './pages/GirardPolarPage';
@@ -25,7 +24,7 @@ import { BinaryPhotometryPage } from './pages/binary/BinaryPhotometryPage';
 import { BinaryDegeneraciesPage } from './pages/binary/BinaryDegeneraciesPage';
 
 function StudioShell() {
-  const { state, updateState, resetState: resetSphere } = useSphereState();
+  const { updateState, resetState: resetSphere } = useSphereState();
   const { resetState: resetPhotometry } = usePhotometryState();
   const { resetState: resetBinary } = useBinaryState();
   const [activePage, setActivePage] = useState<PageId>('home');
@@ -35,7 +34,6 @@ function StudioShell() {
   const isHome = activePage === 'home';
   const isGeometrySection = activeSection?.theme === 'blue';
   const isPhotometrySection = activeSection?.theme === 'amber';
-  const isBinaryPage = isBinaryPageId(activePage);
 
   const handleResetAll = () => {
     resetSphere();
@@ -111,7 +109,6 @@ function StudioShell() {
       {/* Top Bar: Wordmark (Home) · Strictly 2 sections (Geometry blue / Photometry yellow) · Reset */}
       <header className={`sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b transition-colors ${headerBorderClass}`}>
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-8">
-          {/* Zone 1: Single text element wordmark (returns to Overview hero) */}
           <button
             type="button"
             onClick={() => handleSelectPage('home')}
@@ -120,7 +117,6 @@ function StudioShell() {
             Celestial Geometry Studio
           </button>
 
-          {/* Zone 2: Strictly 2 color-coded sections — Geometry (blue) & Photometry (yellow/amber) */}
           <nav
             aria-label="Primary sections"
             className="hidden md:flex items-center gap-2 text-sm font-semibold"
@@ -161,7 +157,6 @@ function StudioShell() {
             })}
           </nav>
 
-          {/* Zone 3: 1 primary action + mobile menu button */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -244,18 +239,18 @@ function StudioShell() {
       </header>
 
       {/* Main Workspace */}
-      <main className="flex-1 max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-        {/* Context-aware sub-page toolbar (hidden on Overview hero) */}
+      <main className="flex-1 max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+        {/* Clean concept tablist only (hidden on Overview hero) */}
         {!isHome && activeSection && (
           <div
-            className={`flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 pb-5 border-b ${
+            className={`pb-5 border-b ${
               isGeometrySection ? 'border-blue-200/80' : 'border-amber-200/90'
             }`}
           >
             <div
               role="tablist"
               aria-label={`${activeSection.label} concepts`}
-              className={`inline-flex rounded-lg p-1 gap-1 self-start overflow-x-auto max-w-full border ${
+              className={`inline-flex rounded-lg p-1 gap-1 overflow-x-auto max-w-full border ${
                 isGeometrySection
                   ? 'bg-blue-50/70 border-blue-100'
                   : 'bg-amber-50/80 border-amber-200/70'
@@ -285,64 +280,11 @@ function StudioShell() {
                 );
               })}
             </div>
-
-            {isGeometrySection && (
-              <div className="flex flex-col sm:flex-row gap-3 sm:items-center shrink-0">
-                <div className="w-full sm:w-auto sm:min-w-[190px]">
-                  <SegmentedToggle<AzimuthOrigin>
-                    ariaLabel="Azimuth origin convention"
-                    value={state.azimuthOrigin}
-                    onChange={(azimuthOrigin) => updateState({ azimuthOrigin })}
-                    options={[
-                      { value: 'north_clockwise_east', label: 'Az: N → E' },
-                      { value: 'south_westward', label: 'Az: S → W' },
-                    ]}
-                  />
-                </div>
-                <div className="w-full sm:w-auto sm:min-w-[260px]">
-                  <SegmentedToggle<ProjectionMode>
-                    ariaLabel="Shared projection mode"
-                    value={state.projectionMode}
-                    onChange={(projectionMode) => updateState({ projectionMode })}
-                    options={[
-                      { value: 'orthographic', label: 'Ortho' },
-                      { value: 'stereographic', label: 'Stereo' },
-                      { value: 'gnomonic', label: 'Gnomonic' },
-                    ]}
-                  />
-                </div>
-              </div>
-            )}
-
-            {isPhotometrySection && (
-              <div className="text-xs text-amber-900/80 shrink-0 font-medium">
-                {isBinaryPage
-                  ? 'Photometry · Binary orbits, light curves & RV coupling'
-                  : 'Photometry · Pogson magnitudes, Planck passbands & airmass'}
-              </div>
-            )}
           </div>
         )}
 
         {renderPage()}
       </main>
-
-      <footer className="border-t border-slate-200 bg-white mt-12">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Celestial Geometry Studio</span>
-          <span className="inline-flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-blue-600" />
-              Geometry (8)
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-amber-400" />
-              Photometry (8)
-            </span>
-            <span>Analytical limit branches · KaTeX</span>
-          </span>
-        </div>
-      </footer>
     </div>
   );
 }
