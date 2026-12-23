@@ -3,6 +3,7 @@ import { useSpherePipeline, useSphereState } from '../context/SphereStateContext
 import { circleOnSphere, degToHms, degToRad, geodesicArc, wrap180 } from '../math/vec3';
 import { CelestialSphere3D } from '../components/graphics/CelestialSphere3D';
 import { MathProse } from '../components/MathText';
+import { ConceptDeepDive } from '../components/ConceptDeepDive';
 import { SampleProblemCard } from '../components/SampleProblemCard';
 import { SAMPLE_PROBLEMS } from '../data/sampleProblems';
 import type { AzimuthOrigin } from '../math/types';
@@ -284,6 +285,8 @@ export function AstronomicalTrianglePage() {
           ]}
         />
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="astronomical-triangle" />
 
       <SampleProblemCard problem={SAMPLE_PROBLEMS['astronomical-triangle']} />
     </div>

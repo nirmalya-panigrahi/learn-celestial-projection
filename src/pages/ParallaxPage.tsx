@@ -1,6 +1,7 @@
 import { useSpherePipeline, useSphereState } from '../context/SphereStateContext';
 import { ParallaxDiagram, ParallaxErrorCurve } from '../components/graphics/ParallaxDiagram';
 import { MathFormula, MathProse } from '../components/MathText';
+import { ConceptDeepDive } from '../components/ConceptDeepDive';
 import { SampleProblemCard } from '../components/SampleProblemCard';
 import { SAMPLE_PROBLEMS } from '../data/sampleProblems';
 import {
@@ -210,6 +211,8 @@ export function ParallaxPage() {
           />
         </div>
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="parallax" />
 
       <SampleProblemCard problem={SAMPLE_PROBLEMS.parallax} />
     </div>

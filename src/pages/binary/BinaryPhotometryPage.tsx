@@ -1,5 +1,6 @@
 import { useBinaryState } from '../../context/BinaryStateContext';
 import { BinarySynchronizedPanels } from '../../components/graphics/BinaryViews';
+import { ConceptDeepDive } from '../../components/ConceptDeepDive';
 import { BinarySampleProblemCard } from '../../components/BinarySampleProblemCard';
 import { BINARY_SAMPLE_PROBLEMS } from '../../data/binarySampleProblems';
 import { MathProse } from '../../components/MathText';
@@ -131,6 +132,8 @@ export function BinaryPhotometryPage() {
           ]}
         />
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="binary-photometry-ld" />
 
       <BinarySampleProblemCard problem={BINARY_SAMPLE_PROBLEMS['binary-photometry-ld']} />
     </div>

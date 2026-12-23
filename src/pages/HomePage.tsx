@@ -141,7 +141,7 @@ export function HomePage({ onNavigate }: { onNavigate: (pageId: PageId) => void 
           <span className="text-amber-700">light</span> speaks
         </h1>
         <p className="prose-math text-[15.5px] leading-relaxed text-slate-600">
-          <MathProse text="Observational astronomy rests on two questions: locating objects on a curved, rotating sky (**geometry**), and turning faint photon fluxes and eclipse curves into temperatures, distances, and masses (**photometry**)." />
+          <MathProse text="Observational astronomy begins with two fundamental questions: pinpointing exact directions on a curved, spinning sky (**geometry**), and decoding incoming starlight fluxes, colors, and eclipse dips into physical temperatures, distances, and stellar masses (**photometry**)." />
         </p>
       </section>
 
@@ -153,13 +153,22 @@ export function HomePage({ onNavigate }: { onNavigate: (pageId: PageId) => void 
           </div>
 
           <div className="p-6 flex-1 flex flex-col space-y-5">
-            <div className="space-y-2">
+            <div className="space-y-3">
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-blue-900">
                 Geometry
               </h2>
               <p className="prose-math text-[14.5px] leading-relaxed text-slate-600">
-                <MathProse text="Directions on the sky live on the unit sphere, where triangles carry positive angular excess ($A+B+C > \pi$) and meridians converge toward the poles. Rotating between horizon, equatorial, ecliptic, and galactic frames—then flattening the sky onto a detector plane, correcting for a finite observer radius, or tracing eclipse shadow cones—all reduce to exact spherical geometry." />
+                <MathProse text="Every star direction sits on the **unit celestial sphere**, where shortest paths are great circles, meridians converge toward the poles, and triangle angles always sum to more than $180^\circ$ ($E = A+B+C-\pi$ equals the solid-angle area). Changing frames—horizon, equatorial, ecliptic, or galactic—is a rigid 3D rotation that preserves every angular separation." />
               </p>
+              <div className="rounded-lg border border-blue-100 bg-blue-50/40 p-3.5 space-y-1.5 text-[13px] leading-relaxed text-slate-700">
+                <div className="font-semibold text-blue-900 text-xs">Everyday sky examples</div>
+                <p className="prose-math">
+                  <MathProse text="• A great-circle flight from London to New York spans $50.18^\circ$ ($5{,}579\text{ km}$), noticeably shorter than traveling due west along a latitude parallel." />
+                </p>
+                <p className="prose-math">
+                  <MathProse text="• From Earth’s surface, **diurnal parallax** shifts the nearby Moon by up to $57'$ between rise and set, while eclipses flip between total and annular when the Moon’s shadow cone shifts slightly in distance." />
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-blue-100 pt-4 text-sm">
@@ -195,13 +204,22 @@ export function HomePage({ onNavigate }: { onNavigate: (pageId: PageId) => void 
           </div>
 
           <div className="p-6 flex-1 flex flex-col space-y-5">
-            <div className="space-y-2">
+            <div className="space-y-3">
               <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-amber-900">
                 Photometry
               </h2>
               <p className="prose-math text-[14.5px] leading-relaxed text-slate-600">
-                <MathProse text="Measuring brightness converts incoming energy flux into logarithmic magnitudes ($\Delta m = -2.5\log_{10}(F_2/F_1)$). Comparing flux across narrow filters exposes Planck temperature ratios, rising airmass dims starlight along a linear extinction slope, and tracking an eclipsing binary’s light curve together with radial velocities recovers stellar radii, surface brightness, and dynamical mass." />
+                <MathProse text="Brightness is recorded on the inverted logarithmic **magnitude scale** ($\Delta m = -2.5\log_{10}(F_2/F_1)$), so fluxes must always be summed linearly before converting back. Comparing brightness across filters reveals thermal **Planck** spectra and star temperatures, Earth’s airmass dims light linearly with $\sec z$, and timing eclipsing binary dips with Doppler shifts directly weighs the stars." />
               </p>
+              <div className="rounded-lg border border-amber-100 bg-amber-50/45 p-3.5 space-y-1.5 text-[13px] leading-relaxed text-slate-700">
+                <div className="font-semibold text-amber-900 text-xs">Everyday sky examples</div>
+                <p className="prose-math">
+                  <MathProse text="• Sirius ($m = -1.46$) delivers nearly $4\times$ more visual flux than Vega ($m = 0.03$); Alpha Centauri A ($-0.01$) and B ($1.33$) merge to $m_{\mathrm{tot}} = -0.29$, never their average." />
+                </p>
+                <p className="prose-math">
+                  <MathProse text="• Looking at $30^\circ$ altitude ($X = 2$) under $k_V = 0.20$ blocks $31\%$ of a star’s light; in an A0V + K2V binary, the cooler companion shines $9\times$ brighter relative to the primary in IR $K$ band than in blue $B$ band." />
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-amber-100 pt-4 text-sm">

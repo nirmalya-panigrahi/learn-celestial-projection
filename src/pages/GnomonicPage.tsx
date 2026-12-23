@@ -5,6 +5,7 @@ import { angleBetween, degToRad, geodesicArc, radToDeg, sphericalToVec } from '.
 import { CelestialSphere3D } from '../components/graphics/CelestialSphere3D';
 import { ProjectionPlane2D } from '../components/graphics/ProjectionPlane2D';
 import { MathFormula, MathProse } from '../components/MathText';
+import { ConceptDeepDive } from '../components/ConceptDeepDive';
 import { SampleProblemCard } from '../components/SampleProblemCard';
 import { SAMPLE_PROBLEMS } from '../data/sampleProblems';
 import {
@@ -213,6 +214,8 @@ export function GnomonicPage() {
           />
         </div>
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="gnomonic" />
 
       <SampleProblemCard problem={SAMPLE_PROBLEMS.gnomonic} />
     </div>

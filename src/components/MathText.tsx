@@ -50,22 +50,30 @@ export function MathProse({ text, className = '' }: { text: string; className?: 
     let key = 0;
 
     const pushFormattedText = (segment: string) => {
-      const boldRegex = /\*\*([^*]+)\*\*/g;
-      let bLast = 0;
-      let bMatch: RegExpExecArray | null;
-      while ((bMatch = boldRegex.exec(segment)) !== null) {
-        if (bMatch.index > bLast) {
-          out.push(<span key={key++}>{segment.slice(bLast, bMatch.index)}</span>);
+      const emphasisRegex = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+      let eLast = 0;
+      let eMatch: RegExpExecArray | null;
+      while ((eMatch = emphasisRegex.exec(segment)) !== null) {
+        if (eMatch.index > eLast) {
+          out.push(<span key={key++}>{segment.slice(eLast, eMatch.index)}</span>);
         }
-        out.push(
-          <strong key={key++} className="font-semibold text-slate-900">
-            {bMatch[1]}
-          </strong>,
-        );
-        bLast = boldRegex.lastIndex;
+        if (eMatch[1] !== undefined) {
+          out.push(
+            <strong key={key++} className="font-semibold text-slate-900">
+              {eMatch[1]}
+            </strong>,
+          );
+        } else if (eMatch[2] !== undefined) {
+          out.push(
+            <em key={key++} className="italic">
+              {eMatch[2]}
+            </em>,
+          );
+        }
+        eLast = emphasisRegex.lastIndex;
       }
-      if (bLast < segment.length) {
-        out.push(<span key={key++}>{segment.slice(bLast)}</span>);
+      if (eLast < segment.length) {
+        out.push(<span key={key++}>{segment.slice(eLast)}</span>);
       }
     };
 

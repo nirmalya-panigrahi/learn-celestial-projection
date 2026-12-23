@@ -1,5 +1,6 @@
 import { usePhotometryState } from '../../context/PhotometryStateContext';
 import { BouguerExtinctionPlot } from '../../components/graphics/PhotometryViews';
+import { ConceptDeepDive } from '../../components/ConceptDeepDive';
 import { PhotometrySampleProblemCard } from '../../components/PhotometrySampleProblemCard';
 import { PHOTOMETRY_SAMPLE_PROBLEMS } from '../../data/photometrySampleProblems';
 import { MathProse } from '../../components/MathText';
@@ -181,6 +182,8 @@ export function PhotometryExtinctionPage() {
           ]}
         />
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="photometry-extinction" />
 
       <PhotometrySampleProblemCard problem={PHOTOMETRY_SAMPLE_PROBLEMS['photometry-extinction']} />
     </div>

@@ -1,5 +1,6 @@
 import { usePhotometryState } from '../../context/PhotometryStateContext';
 import { PogsonFluxVisualizer } from '../../components/graphics/PhotometryViews';
+import { ConceptDeepDive } from '../../components/ConceptDeepDive';
 import { PhotometrySampleProblemCard } from '../../components/PhotometrySampleProblemCard';
 import { PHOTOMETRY_SAMPLE_PROBLEMS } from '../../data/photometrySampleProblems';
 import { MathProse } from '../../components/MathText';
@@ -182,6 +183,8 @@ export function PhotometryPogsonPage() {
           ]}
         />
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="photometry-pogson" />
 
       <PhotometrySampleProblemCard problem={PHOTOMETRY_SAMPLE_PROBLEMS['photometry-pogson']} />
     </div>

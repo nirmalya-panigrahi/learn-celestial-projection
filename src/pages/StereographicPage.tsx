@@ -5,6 +5,7 @@ import { circleOnSphere, degToRad, sphericalToVec } from '../math/vec3';
 import { CelestialSphere3D } from '../components/graphics/CelestialSphere3D';
 import { ProjectionPlane2D } from '../components/graphics/ProjectionPlane2D';
 import { MathFormula, MathProse } from '../components/MathText';
+import { ConceptDeepDive } from '../components/ConceptDeepDive';
 import { SampleProblemCard } from '../components/SampleProblemCard';
 import { SAMPLE_PROBLEMS } from '../data/sampleProblems';
 import {
@@ -226,6 +227,8 @@ export function StereographicPage() {
           />
         </div>
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="stereographic" />
 
       <SampleProblemCard problem={SAMPLE_PROBLEMS.stereographic} />
     </div>

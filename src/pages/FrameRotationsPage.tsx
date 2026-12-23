@@ -4,6 +4,7 @@ import { verifySeparationInvariance } from '../math/coordinateFrames';
 import { circleOnSphere, sphericalToVec } from '../math/vec3';
 import { CelestialSphere3D } from '../components/graphics/CelestialSphere3D';
 import { MathFormula, MathProse } from '../components/MathText';
+import { ConceptDeepDive } from '../components/ConceptDeepDive';
 import { SampleProblemCard } from '../components/SampleProblemCard';
 import { SAMPLE_PROBLEMS } from '../data/sampleProblems';
 import {
@@ -240,6 +241,8 @@ export function FrameRotationsPage() {
           ]}
         />
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="frame-rotations" />
 
       <SampleProblemCard problem={SAMPLE_PROBLEMS['frame-rotations']} />
     </div>

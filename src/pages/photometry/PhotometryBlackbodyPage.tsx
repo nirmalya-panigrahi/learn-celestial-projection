@@ -1,6 +1,7 @@
 import { usePhotometryState } from '../../context/PhotometryStateContext';
 import { FILTER_BANDS } from '../../math/photometryEngine';
 import { PlanckSpectrumChart } from '../../components/graphics/PhotometryViews';
+import { ConceptDeepDive } from '../../components/ConceptDeepDive';
 import { PhotometrySampleProblemCard } from '../../components/PhotometrySampleProblemCard';
 import { PHOTOMETRY_SAMPLE_PROBLEMS } from '../../data/photometrySampleProblems';
 import { MathProse } from '../../components/MathText';
@@ -189,6 +190,8 @@ export function PhotometryBlackbodyPage() {
           ]}
         />
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="photometry-blackbody" />
 
       <PhotometrySampleProblemCard problem={PHOTOMETRY_SAMPLE_PROBLEMS['photometry-blackbody']} />
     </div>

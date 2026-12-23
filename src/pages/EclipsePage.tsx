@@ -1,6 +1,7 @@
 import { useSpherePipeline, useSphereState } from '../context/SphereStateContext';
 import { BesselianDiskPlane, EclipseConeDiagram } from '../components/graphics/EclipseDiagram';
 import { MathFormula, MathProse } from '../components/MathText';
+import { ConceptDeepDive } from '../components/ConceptDeepDive';
 import { SampleProblemCard } from '../components/SampleProblemCard';
 import { SAMPLE_PROBLEMS } from '../data/sampleProblems';
 import {
@@ -197,6 +198,8 @@ export function EclipsePage() {
           />
         </div>
       </ConceptNotes>
+
+      <ConceptDeepDive pageId="eclipses" />
 
       <SampleProblemCard problem={SAMPLE_PROBLEMS.eclipses} />
     </div>
