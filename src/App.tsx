@@ -108,7 +108,7 @@ function StudioShell() {
     >
       {/* Top Bar: Wordmark (Home) · Strictly 2 sections (Geometry blue / Photometry yellow) · Reset */}
       <header className={`sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b transition-colors ${headerBorderClass}`}>
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-8">
           <button
             type="button"
             onClick={() => handleSelectPage('home')}
@@ -239,51 +239,91 @@ function StudioShell() {
       </header>
 
       {/* Main Workspace */}
-      <main className="flex-1 max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
-        {/* Clean concept tablist only (hidden on Overview hero) */}
-        {!isHome && activeSection && (
-          <div
-            className={`pb-5 border-b ${
-              isGeometrySection ? 'border-blue-200/80' : 'border-amber-200/90'
-            }`}
-          >
-            <div
-              role="tablist"
-              aria-label={`${activeSection.label} concepts`}
-              className={`inline-flex rounded-lg p-1 gap-1 overflow-x-auto max-w-full border ${
-                isGeometrySection
-                  ? 'bg-blue-50/70 border-blue-100'
-                  : 'bg-amber-50/80 border-amber-200/70'
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        {isHome || !activeSection ? (
+          renderPage()
+        ) : (
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+            {/* Side Navigation Bar (grouped vertical on desktop, horizontal scroll strip on mobile) */}
+            <aside
+              aria-label={`${activeSection.label} sidebar`}
+              className={`w-full lg:w-60 shrink-0 lg:sticky lg:top-[76px] rounded-xl border bg-white p-2.5 lg:p-3 ${
+                isGeometrySection ? 'border-blue-200/90' : 'border-amber-200/90'
               }`}
             >
-              {activeSection.pages.map((pg) => {
-                const active = pg.id === activePage;
-                return (
-                  <button
-                    key={pg.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => handleSelectPage(pg.id)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors min-h-[34px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
-                      isGeometrySection
-                        ? active
-                          ? 'bg-white text-blue-800 shadow-xs ring-1 ring-blue-200/80 focus-visible:ring-blue-600'
-                          : 'text-slate-600 hover:text-blue-700 focus-visible:ring-blue-600'
-                        : active
-                          ? 'bg-white text-amber-900 shadow-xs ring-1 ring-amber-300/80 focus-visible:ring-amber-500'
-                          : 'text-slate-700 hover:text-amber-800 focus-visible:ring-amber-500'
-                    }`}
-                  >
-                    {pg.label}
-                  </button>
-                );
-              })}
-            </div>
+              <div
+                className={`hidden lg:flex items-center gap-2 px-2.5 pb-2.5 mb-2 border-b text-xs font-semibold ${
+                  isGeometrySection
+                    ? 'text-blue-800 border-blue-100'
+                    : 'text-amber-900 border-amber-100'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`w-2 h-2 rounded-full ${isGeometrySection ? 'bg-blue-600' : 'bg-amber-400'}`}
+                />
+                <span>{activeSection.label}</span>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label={`${activeSection.label} concepts`}
+                aria-orientation="vertical"
+                className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-0.5 lg:pb-0"
+              >
+                {activeSection.pages.map((pg, idx) => {
+                  const active = pg.id === activePage;
+                  const prevGroup = idx > 0 ? activeSection.pages[idx - 1].group : null;
+                  const showGroupLabel = pg.group !== prevGroup;
+
+                  return (
+                    <div key={pg.id} className="contents lg:block">
+                      {showGroupLabel && (
+                        <div
+                          className={`hidden lg:block px-2.5 pt-2.5 pb-1 text-[11px] font-semibold tracking-wide ${
+                            idx === 0 ? 'pt-0.5' : ''
+                          } ${isGeometrySection ? 'text-blue-700/70' : 'text-amber-700/80'}`}
+                        >
+                          {pg.group}
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => handleSelectPage(pg.id)}
+                        className={`lg:w-full text-left rounded-lg px-3 py-2 text-[13px] font-medium whitespace-nowrap lg:whitespace-normal transition-colors min-h-[38px] flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
+                          isGeometrySection
+                            ? active
+                              ? 'bg-blue-50 text-blue-800 font-semibold ring-1 ring-inset ring-blue-200 focus-visible:ring-blue-600'
+                              : 'text-slate-600 hover:bg-blue-50/50 hover:text-blue-700 focus-visible:ring-blue-600'
+                            : active
+                              ? 'bg-amber-50 text-amber-950 font-semibold ring-1 ring-inset ring-amber-300/90 focus-visible:ring-amber-500'
+                              : 'text-slate-700 hover:bg-amber-50/60 hover:text-amber-900 focus-visible:ring-amber-500'
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`hidden lg:inline-block w-1.5 h-1.5 rounded-full shrink-0 ${
+                            active
+                              ? isGeometrySection
+                                ? 'bg-blue-600'
+                                : 'bg-amber-500'
+                              : 'bg-slate-200'
+                          }`}
+                        />
+                        <span>{pg.label}</span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </aside>
+
+            {/* Active Concept Content */}
+            <div className="flex-1 min-w-0 w-full">{renderPage()}</div>
           </div>
         )}
-
-        {renderPage()}
       </main>
     </div>
   );
