@@ -48,24 +48,24 @@ export const BINARY_SAMPLE_PROBLEMS: Record<BinarySampleProblem['id'], BinarySam
     prompt:
       'In a detached eclipsing binary, secondary eclipse is observed at phase $\\phi_{\\mathrm{sec}} = 0.412$ relative to primary eclipse at $\\phi_{\\mathrm{pri}} = 0.000$. Estimate $e\\cos\\omega$ using the first-order eccentric phase offset relation.',
     givenTex: '\\phi_{\\mathrm{sec}} - \\phi_{\\mathrm{pri}} = 0.412 \\implies \\Delta\\phi = -0.088',
-    answerSummary: '$e\\cos\\omega \\approx +0.138$',
+    answerSummary: '$e\\cos\\omega \\approx +0.138$ (or $e\\cos\\omega_1 \\approx -0.138$ in star-1 convention)',
     presetLabel: 'Load $e=0.25, \\omega=56^\\circ$',
     presetState: { e: 0.25, omegaDeg: 56, iDeg: 87 },
     steps: [
       {
-        title: 'Write the first-order phase shift relation',
-        explanation: 'In our convention ($\\nu_{\\mathrm{pri}} = \\tfrac{3\\pi}{2}-\\omega$, $\\nu_{\\mathrm{sec}} = \\tfrac{\\pi}{2}-\\omega$):',
-        tex: '\\phi_{\\mathrm{sec}} - \\phi_{\\mathrm{pri}} \\approx 0.5 - \\frac{2}{\\pi}\\,e\\cos\\omega',
+        title: 'Check which $\\omega$ convention is used',
+        explanation: 'Here $\\omega$ is the argument of periastron of **star 2 relative to star 1** (primary transit at $\\nu_{\\mathrm{pri}} = \\tfrac{3\\pi}{2}-\\omega$, secondary at $\\nu_{\\mathrm{sec}} = \\tfrac{\\pi}{2}-\\omega$). Many textbooks instead use **star 1’s** barycentric orbit angle $\\omega_1 = \\omega + \\pi$, which flips the sign of $\\cos\\omega$:',
+        tex: '\\phi_{\\mathrm{sec}} - \\phi_{\\mathrm{pri}} \\approx 0.5 - \\frac{2}{\\pi}\\,e\\cos\\omega \\;=\\; 0.5 + \\frac{2}{\\pi}\\,e\\cos\\omega_1',
       },
       {
         title: 'Invert for $e\\cos\\omega$',
-        explanation: 'Substitute $\\phi_{\\mathrm{sec}} - 0.5 = -0.088$:',
-        tex: 'e\\cos\\omega \\approx -\\frac{\\pi}{2}(-0.088) \\approx +0.138',
+        explanation: 'Substitute $\\phi_{\\mathrm{sec}} - 0.5 = -0.088$. In the relative-orbit convention used here you get $+0.138$; using the textbook star-1 convention ($\\omega_1 = \\omega + \\pi$) gives $-0.138$ for the exact same physical orbit:',
+        tex: 'e\\cos\\omega \\approx -\\frac{\\pi}{2}(-0.088) \\approx +0.138 \\qquad (\\text{textbook } e\\cos\\omega_1 \\approx -0.138)',
       },
       {
         title: 'Combine with duration ratio to break $(e, \\omega)$ degeneracy',
         explanation:
-          'Phase offset alone constrains **only** $e\\cos\\omega$. Measure the eclipse duration ratio $T_{\\mathrm{sec}}/T_{\\mathrm{pri}}$ to constrain $e\\sin\\omega$ and solve individually for $e$ and $\\omega$.',
+          'Phase offset alone constrains **only** $e\\cos\\omega$. Measure the eclipse duration ratio $T_{\\mathrm{sec}}/T_{\\mathrm{pri}}$ to constrain $e\\sin\\omega$ (likewise flipping sign under $\\omega_1 = \\omega + \\pi$) and solve individually for $e$ and $\\omega$.',
       },
     ],
   },

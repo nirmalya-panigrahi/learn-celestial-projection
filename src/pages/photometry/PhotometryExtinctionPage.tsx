@@ -19,7 +19,6 @@ export function PhotometryExtinctionPage() {
   return (
     <div className="space-y-8">
       <header className="space-y-2 max-w-3xl">
-        <div className="text-xs font-semibold text-amber-700">Photometry · Concept 3 of 8 · Atmosphere</div>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 text-balance">
           Atmospheric Extinction, Airmass & Zero-Points
         </h1>

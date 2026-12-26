@@ -59,7 +59,7 @@ export const PHOTOMETRY_SAMPLE_PROBLEMS: Record<PhotometrySampleProblem['id'], P
       },
       {
         title: 'Evaluate Planck ratio in the $K$ band ($2200\\text{ nm}$)',
-        explanation: 'In the Rayleigh–Jeans tail ($x \\ll 1$), contrast shrinks toward $T_2/T_1 = 0.50$—nearly **5.5×** larger than bolometric:',
+        explanation: 'Here $x_1 = 0.654$ and $x_2 = 1.308$ are of order unity—**approaching** the Rayleigh–Jeans tail rather than deep inside $x \\ll 1$. The exact ratio ($34.2\\%$) is still below the asymptotic limit $T_2/T_1 = 50\\%$, yet nearly **5.5×** larger than bolometric:',
         tex: 'x_1 = 0.654,\\; x_2 = 1.308 \\implies \\frac{B_K(T_2)}{B_K(T_1)} = \\frac{e^{0.654} - 1}{e^{1.308} - 1} \\approx 0.3421\\;(34.2\\%)',
       },
     ],

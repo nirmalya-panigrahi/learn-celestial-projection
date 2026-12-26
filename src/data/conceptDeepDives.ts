@@ -252,13 +252,13 @@ export const CONCEPT_DEEP_DIVES: Record<ConceptPageId, ConceptDeepDiveEntry> = {
     examples: [
       {
         title: 'Reading $e\\cos\\omega$ off a light curve',
-        body: 'If secondary minimum arrives at phase $\\phi_{\\mathrm{sec}} = 0.62$ instead of $0.50$, the star took longer traveling from primary to secondary than back—revealing eccentricity immediately without needing a single spectrum.',
-        resultTex: 'e\\cos\\omega \\approx \\frac{\\pi}{2}(0.62 - 0.50) \\approx 0.19',
+        body: 'If secondary minimum arrives at phase $\\phi_{\\mathrm{sec}} = 0.62$ instead of $0.50$, the star took longer traveling from primary to secondary than back. In our relative-orbit convention ($\\omega$ of star 2), that gives a negative $e\\cos\\omega$; textbooks using star 1’s angle $\\omega_1 = \\omega + \\pi$ flip the sign to $+0.19$.',
+        resultTex: 'e\\cos\\omega \\approx -\\frac{\\pi}{2}(0.62 - 0.50) \\approx -0.19 \\quad (e\\cos\\omega_1 \\approx +0.19)',
       },
       {
         title: 'Unequal eclipse widths reveal $e\\sin\\omega$',
-        body: 'Because orbital speed scales inversely with distance ($v \\propto 1/r$), a conjunction occurring near apastron lingers longer in front of its partner. Seeing a secondary eclipse twice as wide as the primary flags an eccentric orbit aligned toward Earth.',
-        resultTex: '\\frac{D_{\\mathrm{sec}} - D_{\\mathrm{pri}}}{D_{\\mathrm{sec}} + D_{\\mathrm{pri}}} \\approx e\\sin\\omega',
+        body: 'Because orbital speed scales inversely with distance ($v \\propto 1/r$), a conjunction occurring near apastron lingers longer in front of its partner. In the relative-orbit convention ($\\nu_{\\mathrm{pri}} = \\tfrac{3\\pi}{2}-\\omega$), a wider primary than secondary gives positive $e\\sin\\omega$.',
+        resultTex: '\\frac{D_{\\mathrm{pri}} - D_{\\mathrm{sec}}}{D_{\\mathrm{pri}} + D_{\\mathrm{sec}}} \\approx e\\sin\\omega',
       },
     ],
   },

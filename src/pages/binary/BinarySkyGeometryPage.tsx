@@ -19,7 +19,6 @@ export function BinarySkyGeometryPage() {
   return (
     <div className="space-y-8">
       <header className="space-y-2 max-w-3xl">
-        <div className="text-xs font-semibold text-amber-700">Photometry · Concept 4 of 8 · Binaries</div>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 text-balance">
           Eccentric Impact Parameter & Conjunction Separation
         </h1>

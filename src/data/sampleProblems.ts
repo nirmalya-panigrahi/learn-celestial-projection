@@ -54,7 +54,7 @@ export const SAMPLE_PROBLEMS: Record<SpherePageId, SampleProblem> = {
       {
         title: 'Invert cosine and compare with planar approximation',
         explanation:
-          'Taking $\\arccos$ gives the exact arc separation. By contrast, the planar law of cosines on $(b,c,A)$ gives $54.12^\\circ$, an error of more than $5^\\circ$ because spherical curvature pulls meridians closer together.',
+          'Taking $\\arccos$ gives the exact arc separation. By contrast, the planar law of cosines on $(b,c,A)$ gives $54.08^\\circ$, an error of more than $5^\\circ$ because spherical curvature pulls meridians closer together.',
         tex: 'a = \\arccos(0.65974) \\approx 48.72^\\circ',
       },
     ],
@@ -97,7 +97,7 @@ export const SAMPLE_PROBLEMS: Record<SpherePageId, SampleProblem> = {
     prompt:
       'An observer at latitude $\\phi = +45^\\circ$ watches a star of declination $\\delta = +20^\\circ$ rise (neglect refraction). Compute its rising hour angle $H_0$, above-horizon duration $T_{\\text{up}}$, upper culmination altitude $h_{\\max}$, and rising azimuth in **both** the $\\text{N} \\to \\text{E}$ and $\\text{S} \\to \\text{W}$ conventions.',
     givenTex: '\\phi = +45^\\circ, \\qquad \\delta = +20^\\circ, \\qquad h = 0^\\circ',
-    answerSummary: '$H_0 = 111.34^\\circ,\\; T_{\\text{up}} = 14.85^\\text{h},\\; A_{0,N} = 61.07^\\circ,\\; A_{0,S} = 241.07^\\circ$',
+    answerSummary: '$H_0 = 111.34^\\circ,\\; T_{\\text{up}} = 14.85^\\text{h}\\text{ sidereal } (\\approx 14.81^\\text{h}\\text{ solar}),\\; A_{0,N} = 61.07^\\circ,\\; A_{0,S} = 241.07^\\circ$',
     presetLabel: 'Load rising star ($\\phi=45^\\circ, \\delta=20^\\circ$)',
     presetState: {
       observerLatDeg: 45,
@@ -113,8 +113,8 @@ export const SAMPLE_PROBLEMS: Record<SpherePageId, SampleProblem> = {
       },
       {
         title: 'Find duration above horizon and culmination',
-        explanation: 'Total above-horizon arc spans $2H_0$ sidereal degrees ($15^\\circ/\\text{h}$):',
-        tex: 'T_{\\text{up}} = \\frac{2 \\times 111.34^\\circ}{15^\\circ/\\text{h}} = 14.85^\\text{h}, \\qquad h_{\\max} = 90^\\circ - |45^\\circ - 20^\\circ| = 65.0^\\circ',
+        explanation: 'Total above-horizon arc spans $2H_0$ sidereal degrees ($15^\\circ/\\text{h}_{\\text{sid}}$). Convert to normal clock (mean solar) time using $1\\text{ h}_{\\text{sid}} \\approx 23.9345/24\\text{ h}_{\\text{solar}}$:',
+        tex: 'T_{\\text{up}} = \\frac{2 \\times 111.34^\\circ}{15^\\circ/\\text{h}} = 14.85\\text{ h}_{\\text{sid}} \\approx 14.81\\text{ h}_{\\text{solar}}, \\qquad h_{\\max} = 90^\\circ - |45^\\circ - 20^\\circ| = 65.0^\\circ',
       },
       {
         title: 'Compute rising azimuth in both conventions',

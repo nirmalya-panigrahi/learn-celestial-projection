@@ -19,7 +19,6 @@ export function BinaryPhaseTimingPage() {
   return (
     <div className="space-y-8">
       <header className="space-y-2 max-w-3xl">
-        <div className="text-xs font-semibold text-amber-700">Photometry · Concept 5 of 8 · Binaries</div>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 text-balance">
           Phase Timing Offset & Eccentric Duration Ratio
         </h1>
@@ -95,7 +94,7 @@ export function BinaryPhaseTimingPage() {
           <FormulaCard
             title="Secondary Phase Offset (Keplerian 1st Order)"
             tex="\phi_{\mathrm{sec}} - \phi_{\mathrm{pri}} \approx \frac{1}{2} - \frac{2}{\pi}\,e\cos\omega"
-            caption="For $\omega = 90^\circ$ or $270^\circ$, $e\cos\omega = 0$ so the secondary stays locked at phase $0.500$ even at extreme eccentricity."
+            caption="Here $\omega$ refers to star 2’s relative orbit around star 1. Textbooks defining $\omega_1 = \omega + \pi$ for star 1’s barycentric orbit use $+\frac{2}{\pi}e\cos\omega_1$, flipping the sign of $e\cos\omega$ (e.g., $-0.138$ instead of $+0.138$). For $\omega = 90^\circ$ or $270^\circ$, the secondary stays locked at phase $0.500$."
           />
           <FormulaCard
             title="Duration Ratio & Transverse Speed"
@@ -116,6 +115,7 @@ export function BinaryPhaseTimingPage() {
             {
               heading: 'Common pitfalls',
               items: [
+                'Mixing up $\\omega$ conventions: star 2’s relative orbit ($\\omega$) and star 1’s barycentric orbit ($\\omega_1 = \\omega + \\pi$) flip the sign of both $e\\cos\\omega$ and $e\\sin\\omega$.',
                 'Concluding $e = 0$ simply because $\\phi_{\\mathrm{sec}} = 0.500$ (check duration asymmetry first!).',
                 'Ignoring the chord factor $\\sqrt{1 - b^2}$ when one eclipse is nearly grazing.',
               ],
@@ -123,7 +123,7 @@ export function BinaryPhaseTimingPage() {
             {
               heading: 'IOAA inversion recipe',
               items: [
-                'Extract $e\\cos\\omega$ from $\\phi_{\\mathrm{sec}} - 0.5$ and $e\\sin\\omega$ from $(T_{\\mathrm{sec}} - T_{\\mathrm{pri}})/(T_{\\mathrm{sec}} + T_{\\mathrm{pri}})$.',
+                'Extract $e\\cos\\omega \\approx -\\tfrac{\\pi}{2}(\\phi_{\\mathrm{sec}} - 0.5)$ and $e\\sin\\omega \\approx (T_{\\mathrm{pri}} - T_{\\mathrm{sec}})/(T_{\\mathrm{pri}} + T_{\\mathrm{sec}})$ (flip both signs for $\\omega_1 = \\omega + \\pi$).',
                 'Recover $e = \\sqrt{(e\\cos\\omega)^2 + (e\\sin\\omega)^2}$ and $\\omega = \\mathrm{atan2}(e\\sin\\omega, e\\cos\\omega)$.',
               ],
             },
